@@ -1,0 +1,112 @@
+"""Read CloudTrail records and GuardDuty findings from files.
+
+Accepted shapes, in .json and .jsonl/.ndjson:
+
+- CloudTrail S3 delivery: {"Records": [ ... ]}
+- `aws guardduty get-findings`: {"Findings": [ ... ]}
+- a bare list of any of the above, or a single record
+- JSONL where each line is any of the above
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Iterator
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+CLOUDTRAIL = "cloudtrail"
+GUARDDUTY = "guardduty"
+
+
+class InputError(ValueError):
+    pass
+
+
+@dataclass
+class Event:
+    source: str  # cloudtrail or guardduty
+    data: dict[str, Any]
+    origin: str  # file:index, for reporting
+
+
+def classify(obj: dict) -> str | None:
+    if "eventName" in obj and ("eventSource" in obj or "eventVersion" in obj):
+        return CLOUDTRAIL
+    keys = {k.lower() for k in obj}
+    if {"type", "severity"} <= keys and ("schemaversion" in keys or "resource" in keys):
+        return GUARDDUTY
+    return None
+
+
+def _unwrap(obj: Any) -> Iterator[tuple[str, dict]]:
+    if isinstance(obj, list):
+        for item in obj:
+            yield from _unwrap(item)
+        return
+    if not isinstance(obj, dict):
+        return
+    if isinstance(obj.get("Records"), list):
+        yield from _unwrap(obj["Records"])
+        return
+    if isinstance(obj.get("Findings"), list):
+        yield from _unwrap(obj["Findings"])
+        return
+    kind = classify(obj)
+    if kind:
+        yield kind, obj
+
+
+def _open_text(path: Path) -> str:
+    raw = path.read_bytes()
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError as e:
+        raise InputError(f"{path}: not utf-8: {e}") from None
+
+
+def _is_jsonl(path: Path) -> bool:
+    name = path.name.lower()
+    return name.endswith(".jsonl") or name.endswith(".ndjson")
+
+
+def parse_text(text: str, name: str, jsonl: bool = False) -> list[Event]:
+    events: list[Event] = []
+    if jsonl:
+        docs = []
+        for lineno, line in enumerate(text.splitlines(), 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                docs.append(json.loads(line))
+            except json.JSONDecodeError as e:
+                raise InputError(f"{name}:{lineno}: {e.msg}") from None
+    else:
+        try:
+            docs = [json.loads(text)]
+        except json.JSONDecodeError as e:
+            raise InputError(f"{name}: {e.msg} at line {e.lineno}") from None
+    for doc in docs:
+        for kind, data in _unwrap(doc):
+            events.append(Event(kind, data, f"{name}#{len(events)}"))
+    return events
+
+
+def load_file(path: Path) -> list[Event]:
+    return parse_text(_open_text(path), str(path), jsonl=_is_jsonl(path))
+
+
+def load_paths(paths: list[Path]) -> list[Event]:
+    out: list[Event] = []
+    for p in paths:
+        if p.is_dir():
+            files = sorted(
+                q for q in p.rglob("*") if q.is_file() and q.name.lower().endswith((".json", ".jsonl", ".ndjson"))
+            )
+        else:
+            files = [p]
+        for f in files:
+            out.extend(load_file(f))
+    return out
