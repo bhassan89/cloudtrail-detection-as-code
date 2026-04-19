@@ -1,0 +1,85 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDASVCBACKUEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/svc-backup",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLELEAKED001",
+        "userName": "svc-backup"
+      },
+      "eventTime": "2026-05-03T21:12:44Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "185.220.101.4",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "userName": "ops-lead"
+      },
+      "responseElements": {
+        "accessKey": {
+          "userName": "ops-lead",
+          "accessKeyId": "AKIAEXAMPLENEWKEY001",
+          "status": "Active",
+          "createDate": "May 3, 2026 9:12:44 PM"
+        }
+      },
+      "requestID": "c7c70062-d2d2-5d09-a150-ec427ca14623",
+      "eventID": "bb8474e5-f003-582b-9b1c-a6d3b9ef7955",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:intern-session",
+        "arn": "arn:aws:sts::123456789012:assumed-role/support/intern-session",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/support",
+            "accountId": "123456789012",
+            "userName": "support"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-05-04T13:01:12Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "userName": "break-glass-admin"
+      },
+      "responseElements": {
+        "accessKey": {
+          "userName": "break-glass-admin",
+          "accessKeyId": "AKIAEXAMPLENEWKEY002",
+          "status": "Active"
+        }
+      },
+      "requestID": "c3523387-74db-5ea9-baf3-d9815ce8dd0a",
+      "eventID": "d0a78077-63b5-58d2-bec0-68f2ae9cfc6c",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    }
+  ]
+}

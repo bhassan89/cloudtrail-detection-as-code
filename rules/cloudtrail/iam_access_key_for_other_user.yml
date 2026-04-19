@@ -1,0 +1,32 @@
+title: IAM Access Key Created For A Different User
+id: 61e70537-bf7e-479e-823c-8537b5b27f06
+status: test
+description: |
+  A principal created an access key for some other IAM user. This is a known
+  persistence and escalation step: the attacker mints long-lived credentials
+  for a more privileged user. Users rotating their own key are excluded,
+  either because no userName was passed or because it matches the caller.
+author: Babajide Hassan
+date: 2026-04-18
+references:
+  - https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName: CreateAccessKey
+    requestParameters.userName|exists: true
+  filter_self:
+    requestParameters.userName|fieldref: userIdentity.userName
+  filter_failed:
+    errorCode|exists: true
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Admins provisioning keys for service users (prefer roles)
+level: medium
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1098.001
