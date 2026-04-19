@@ -12,7 +12,7 @@ Predicate = Callable[[dict], bool]
 
 STRING_MODIFIERS = {"contains", "startswith", "endswith", "re"}
 NUMERIC_MODIFIERS = {"gt", "gte", "lt", "lte"}
-OTHER_MODIFIERS = {"all", "exists"}
+OTHER_MODIFIERS = {"all", "exists", "fieldref"}
 MODIFIERS = STRING_MODIFIERS | NUMERIC_MODIFIERS | OTHER_MODIFIERS
 
 
@@ -144,6 +144,21 @@ def compile_field(spec: str, value: Any) -> Predicate:
             raise RuleError(f"{spec}: |exists takes true or false")
         want = value
         return lambda ev: (len([v for v in lookup(ev, field) if v is not None]) > 0) == want
+
+    if "fieldref" in modifiers:
+        others = value if isinstance(value, list) else [value]
+        if not all(isinstance(o, str) for o in others):
+            raise RuleError(f"{spec}: |fieldref takes field names")
+
+        def fieldref(ev: dict) -> bool:
+            mine = {_text(v).lower() for v in lookup(ev, field) if _scalar(v) and v is not None}
+            for other in others:
+                theirs = {_text(v).lower() for v in lookup(ev, other) if _scalar(v) and v is not None}
+                if mine & theirs:
+                    return True
+            return False
+
+        return fieldref
 
     expected = value if isinstance(value, list) else [value]
     if not expected:

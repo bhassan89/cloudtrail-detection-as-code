@@ -45,6 +45,8 @@ EV = {
         ("errorCode|exists", True, False),
         ("userIdentity.userName|exists", True, True),
         ("userIdentity.arn|exists", False, True),
+        ("requestParameters.userName|fieldref", "userIdentity.userName", True),
+        ("eventName|fieldref", "userIdentity.userName", False),
     ],
 )
 def test_field(spec, value, want):
