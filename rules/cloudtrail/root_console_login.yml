@@ -1,0 +1,27 @@
+title: Root User Console Login
+id: 23981cd7-ed70-45ab-bc30-b008d3c0bd1f
+status: test
+description: |
+  Successful console sign-in as the account root user. Root should be locked
+  away with hardware MFA and used only for the handful of tasks that need it.
+author: Babajide Hassan
+date: 2026-04-05
+references:
+  - https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-tasks.html
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: signin.amazonaws.com
+    eventName: ConsoleLogin
+    userIdentity.type: Root
+    responseElements.ConsoleLogin: Success
+  condition: selection
+falsepositives:
+  - Break-glass procedures, closing an account, changing the support plan
+level: high
+tags:
+  - attack.initial_access
+  - attack.privilege_escalation
+  - attack.t1078.004

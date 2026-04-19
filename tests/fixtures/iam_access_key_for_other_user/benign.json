@@ -1,0 +1,141 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJDOEXXXXEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/jdoe",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLEUSER00001",
+        "userName": "jdoe"
+      },
+      "eventTime": "2026-05-01T09:00:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": null,
+      "responseElements": {
+        "accessKey": {
+          "userName": "jdoe",
+          "accessKeyId": "AKIAEXAMPLENEWKEY003",
+          "status": "Active"
+        }
+      },
+      "requestID": "4abfa33f-e727-5734-ba93-cfc5368e58c6",
+      "eventID": "cccd3e5f-d8c1-5624-bc21-a07d95708f51",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJDOEXXXXEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/jdoe",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLEUSER00001",
+        "userName": "jdoe"
+      },
+      "eventTime": "2026-05-01T09:00:05Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "userName": "JDoe"
+      },
+      "responseElements": {
+        "accessKey": {
+          "userName": "jdoe",
+          "accessKeyId": "AKIAEXAMPLENEWKEY004",
+          "status": "Active"
+        }
+      },
+      "requestID": "14e1b16e-9f47-5343-9f56-9f8fef1efaff",
+      "eventID": "62c291d9-c77f-5699-b1f4-056f955aa8d9",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDASVCBACKUEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/svc-backup",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLELEAKED001",
+        "userName": "svc-backup"
+      },
+      "eventTime": "2026-05-03T21:11:02Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "CreateAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "185.220.101.4",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "userName": "ops-lead"
+      },
+      "responseElements": null,
+      "requestID": "bc95eade-5e3e-509d-88b4-235d0db55f34",
+      "eventID": "df363607-df19-5b2a-afb8-7693a5f94198",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "errorCode": "AccessDenied",
+      "errorMessage": "not authorized to perform: iam:CreateAccessKey"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:jdoe",
+        "arn": "arn:aws:sts::123456789012:assumed-role/platform-admin/jdoe",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/platform-admin",
+            "accountId": "123456789012",
+            "userName": "platform-admin"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-05-02T10:00:00Z",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "DeleteAccessKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "userName": "ops-lead",
+        "accessKeyId": "AKIAEXAMPLEOLDKEY001"
+      },
+      "responseElements": null,
+      "requestID": "b1604337-1e32-5440-98e8-162232272d1a",
+      "eventID": "2f03b8fa-2d4f-5ab5-8e13-4b90eb222cb7",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    }
+  ]
+}

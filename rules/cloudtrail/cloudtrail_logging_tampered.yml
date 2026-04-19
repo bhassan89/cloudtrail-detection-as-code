@@ -1,0 +1,31 @@
+title: CloudTrail Logging Stopped, Deleted Or Reconfigured
+id: cd7dbcb0-a2d3-43e3-9006-ef13dbb0fd0e
+status: test
+description: |
+  A trail was stopped, deleted or had its settings changed. Turning off the
+  audit log is usually the first thing an attacker with admin does, so the
+  rest of their activity is not recorded.
+author: Babajide Hassan
+date: 2026-04-04
+references:
+  - https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-delete-trails-console.html
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: cloudtrail.amazonaws.com
+    eventName:
+      - StopLogging
+      - DeleteTrail
+      - UpdateTrail
+      - PutEventSelectors
+  filter_failed:
+    errorCode|exists: true
+  condition: selection and not filter_failed
+falsepositives:
+  - Planned trail migrations by the platform team (check the change ticket)
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1562.008
