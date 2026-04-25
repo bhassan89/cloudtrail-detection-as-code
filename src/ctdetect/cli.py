@@ -1,6 +1,6 @@
 """ctdetect command line.
 
-    ctdetect scan FILE... [--rules DIR] [-o FILE]
+    ctdetect scan FILE... [--rules DIR] [--format table|json] [-o FILE]
 
 Exit codes: 0 clean, 1 any match, 2 usage or input errors.
 """
@@ -15,7 +15,7 @@ from . import __version__
 from .engine import scan
 from .events import InputError, load_paths
 from .matchers import RuleError
-from .output import table
+from .output import as_json, table
 from .rules import load_rules
 
 
@@ -27,6 +27,7 @@ def _parser() -> argparse.ArgumentParser:
     s = sub.add_parser("scan", help="run rules over log files")
     s.add_argument("inputs", nargs="+", type=Path, help="CloudTrail/GuardDuty JSON, JSONL or .gz files, or directories")
     s.add_argument("--rules", type=Path, action="append", help="rule file or directory (default: rules/)")
+    s.add_argument("--format", choices=["table", "json"], default="table")
     s.add_argument("-o", "--output", type=Path, help="write the report here instead of stdout")
     return p
 
@@ -48,7 +49,7 @@ def _scan(args: argparse.Namespace) -> int:
         return 2
 
     matches = scan(rules, events)
-    report = table(matches)
+    report = as_json(matches) if args.format == "json" else table(matches)
     if args.output:
         args.output.write_text(report)
     else:
