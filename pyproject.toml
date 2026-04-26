@@ -15,6 +15,9 @@ dependencies = ["PyYAML>=6.0"]
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
 
+[project.scripts]
+ctdetect = "ctdetect.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
