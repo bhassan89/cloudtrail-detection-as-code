@@ -1,8 +1,8 @@
 """ctdetect command line.
 
-    ctdetect scan FILE... [--rules DIR] [--format table|json] [-o FILE]
+    ctdetect scan FILE... [--rules DIR] [--format table|json] [--min-level L] [--fail-on L] [-o FILE]
 
-Exit codes: 0 clean, 1 any match, 2 usage or input errors.
+Exit codes: 0 clean, 1 matches at or above --fail-on, 2 usage or input errors.
 """
 
 from __future__ import annotations
@@ -16,7 +16,9 @@ from .engine import scan
 from .events import InputError, load_paths
 from .matchers import RuleError
 from .output import as_json, table
-from .rules import load_rules
+from .rules import LEVELS, load_rules
+
+FAIL_CHOICES = [*LEVELS, "none"]
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -28,6 +30,8 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("inputs", nargs="+", type=Path, help="CloudTrail/GuardDuty JSON, JSONL or .gz files, or directories")
     s.add_argument("--rules", type=Path, action="append", help="rule file or directory (default: rules/)")
     s.add_argument("--format", choices=["table", "json"], default="table")
+    s.add_argument("--min-level", choices=LEVELS, default="informational", help="ignore rules below this level")
+    s.add_argument("--fail-on", choices=FAIL_CHOICES, default="low", help="exit 1 on a match at or above this level")
     s.add_argument("-o", "--output", type=Path, help="write the report here instead of stdout")
     return p
 
@@ -48,14 +52,18 @@ def _scan(args: argparse.Namespace) -> int:
         print(f"ctdetect: {e}", file=sys.stderr)
         return 2
 
-    matches = scan(rules, events)
+    matches = scan(rules, events, min_level=args.min_level)
     report = as_json(matches) if args.format == "json" else table(matches)
     if args.output:
         args.output.write_text(report)
     else:
         sys.stdout.write(report)
     print(f"{len(events)} events, {len(rules)} rules, {len(matches)} matches", file=sys.stderr)
-    return 1 if matches else 0
+
+    if args.fail_on == "none":
+        return 0
+    floor = LEVELS.index(args.fail_on)
+    return 1 if any(LEVELS.index(m.rule.level) >= floor for m in matches) else 0
 
 
 def main(argv: list[str] | None = None) -> int:
