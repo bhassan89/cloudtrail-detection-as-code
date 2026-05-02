@@ -74,3 +74,20 @@ def test_scan_bad_rule(tmp_path, capsys):
 
 def test_scan_no_rules(tmp_path, capsys):
     assert main(["scan", str(FIX), "--rules", str(tmp_path)]) == 2
+
+
+def test_validate_ok(capsys):
+    assert main(["validate", RULES]) == 0
+    assert f"{N_RULES} rules, 0 problems" in capsys.readouterr().err
+
+
+def test_validate_reports(tmp_path, capsys):
+    (tmp_path / "Bad-Name.yml").write_text(
+        "title: x\nid: 1\nlevel: urgent\nlogsource: {product: aws, service: cloudtrail}\n"
+        "detection:\n  sel:\n    eventName: X\n  condition: sel\n"
+    )
+    assert main(["validate", str(tmp_path)]) == 1
+    out = capsys.readouterr().out
+    assert "is not a UUID" in out
+    assert "level 'urgent'" in out
+    assert "lower_snake_case" in out
