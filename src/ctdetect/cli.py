@@ -1,8 +1,10 @@
 """ctdetect command line.
 
     ctdetect scan FILE... [--rules DIR] [--format table|json] [--min-level L] [--fail-on L] [-o FILE]
+    ctdetect validate [DIR...]
 
-Exit codes: 0 clean, 1 matches at or above --fail-on, 2 usage or input errors.
+Exit codes: 0 clean, 1 matches at or above --fail-on (scan) or lint problems
+(validate), 2 usage or input errors.
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from pathlib import Path
 from . import __version__
 from .engine import scan
 from .events import InputError, load_paths
+from .lint import lint_paths
 from .matchers import RuleError
 from .output import as_json, table
 from .rules import LEVELS, load_rules
@@ -33,6 +36,9 @@ def _parser() -> argparse.ArgumentParser:
     s.add_argument("--min-level", choices=LEVELS, default="informational", help="ignore rules below this level")
     s.add_argument("--fail-on", choices=FAIL_CHOICES, default="low", help="exit 1 on a match at or above this level")
     s.add_argument("-o", "--output", type=Path, help="write the report here instead of stdout")
+
+    v = sub.add_parser("validate", help="lint rule files")
+    v.add_argument("paths", nargs="*", type=Path, help="rule files or directories (default: rules/)")
     return p
 
 
@@ -66,9 +72,20 @@ def _scan(args: argparse.Namespace) -> int:
     return 1 if any(LEVELS.index(m.rule.level) >= floor for m in matches) else 0
 
 
+def _validate(args: argparse.Namespace) -> int:
+    paths = args.paths or [Path("rules")]
+    rules, problems = lint_paths(paths)
+    for p in problems:
+        print(p)
+    print(f"{len(rules)} rules, {len(problems)} problems", file=sys.stderr)
+    return 1 if problems else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    return _scan(args)
+    if args.cmd == "scan":
+        return _scan(args)
+    return _validate(args)
 
 
 if __name__ == "__main__":
