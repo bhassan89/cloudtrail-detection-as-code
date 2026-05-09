@@ -1,0 +1,157 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:gha-run-8812",
+        "arn": "arn:aws:sts::123456789012:assumed-role/terraform-deployer/gha-run-8812",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/terraform-deployer",
+            "accountId": "123456789012",
+            "userName": "terraform-deployer"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-05-06T10:00:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketAcl",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.4.17",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "bucketName": "acme-logs",
+        "Host": "acme-logs.s3.amazonaws.com",
+        "acl": "",
+        "AccessControlPolicy": {
+          "AccessControlList": {
+            "Grant": [
+              {
+                "Grantee": {
+                  "xsi:type": "CanonicalUser",
+                  "ID": "79a59df900b949e55d96a1e698fbaced"
+                },
+                "Permission": "FULL_CONTROL"
+              },
+              {
+                "Grantee": {
+                  "xsi:type": "Group",
+                  "URI": "http://acs.amazonaws.com/groups/s3/LogDelivery"
+                },
+                "Permission": "WRITE"
+              }
+            ]
+          },
+          "Owner": {
+            "ID": "79a59df900b949e55d96a1e698fbaced"
+          }
+        }
+      },
+      "responseElements": null,
+      "requestID": "b69b2fae-8b36-52df-9c12-3fd5a475ad86",
+      "eventID": "254f1713-0f0b-5f56-b962-408404a1a72a",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:gha-run-8812",
+        "arn": "arn:aws:sts::123456789012:assumed-role/terraform-deployer/gha-run-8812",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/terraform-deployer",
+            "accountId": "123456789012",
+            "userName": "terraform-deployer"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-05-06T10:01:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketAcl",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.4.17",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "bucketName": "acme-app",
+        "acl": "",
+        "x-amz-acl": [
+          "private"
+        ]
+      },
+      "responseElements": null,
+      "requestID": "26172f8c-cfd4-5262-b47b-f2884b8b7f42",
+      "eventID": "f61e274d-a934-51b5-b42b-926d8bb07c5f",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:jdoe",
+        "arn": "arn:aws:sts::123456789012:assumed-role/platform-admin/jdoe",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/platform-admin",
+            "accountId": "123456789012",
+            "userName": "platform-admin"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-05-06T10:02:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObjectAcl",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "bucketName": "acme-app",
+        "key": "index.html",
+        "x-amz-acl": [
+          "public-read"
+        ]
+      },
+      "responseElements": null,
+      "requestID": "762c82d0-0157-593b-aa7c-b2e25fe8e98b",
+      "eventID": "ff4cb801-63ab-53fb-a4b2-1793d82fa2a0",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    }
+  ]
+}

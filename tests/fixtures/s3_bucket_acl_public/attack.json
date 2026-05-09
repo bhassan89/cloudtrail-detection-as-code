@@ -1,0 +1,160 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDASVCBACKUEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/svc-backup",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLELEAKED001",
+        "userName": "svc-backup"
+      },
+      "eventTime": "2026-05-06T22:42:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketAcl",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "185.220.101.4",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "bucketName": "acme-customer-exports",
+        "Host": "acme-customer-exports.s3.amazonaws.com",
+        "acl": "",
+        "AccessControlPolicy": {
+          "AccessControlList": {
+            "Grant": [
+              {
+                "Grantee": {
+                  "xsi:type": "CanonicalUser",
+                  "ID": "79a59df900b949e55d96a1e698fbaced"
+                },
+                "Permission": "FULL_CONTROL"
+              },
+              {
+                "Grantee": {
+                  "xsi:type": "Group",
+                  "URI": "http://acs.amazonaws.com/groups/global/AllUsers"
+                },
+                "Permission": "READ"
+              }
+            ]
+          },
+          "Owner": {
+            "ID": "79a59df900b949e55d96a1e698fbaced"
+          }
+        }
+      },
+      "responseElements": null,
+      "requestID": "dd4be8e3-b0c0-55a5-b711-9ad141a18723",
+      "eventID": "f35de34a-f9a9-5a5e-b549-c447513e3ebe",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:jdoe",
+        "arn": "arn:aws:sts::123456789012:assumed-role/platform-admin/jdoe",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/platform-admin",
+            "accountId": "123456789012",
+            "userName": "platform-admin"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-05-07T09:00:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketAcl",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "bucketName": "acme-partner-drop",
+        "Host": "acme-partner-drop.s3.amazonaws.com",
+        "acl": "",
+        "AccessControlPolicy": {
+          "AccessControlList": {
+            "Grant": [
+              {
+                "Grantee": {
+                  "xsi:type": "Group",
+                  "URI": "http://acs.amazonaws.com/groups/global/AuthenticatedUsers"
+                },
+                "Permission": "WRITE"
+              }
+            ]
+          },
+          "Owner": {
+            "ID": "79a59df900b949e55d96a1e698fbaced"
+          }
+        }
+      },
+      "responseElements": null,
+      "requestID": "897b9044-1c5f-544c-94cd-f0bfc613d5b9",
+      "eventID": "e30d2846-237d-5795-a1d9-fbbd2f2e80f7",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:jdoe",
+        "arn": "arn:aws:sts::123456789012:assumed-role/platform-admin/jdoe",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/platform-admin",
+            "accountId": "123456789012",
+            "userName": "platform-admin"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-05-07T09:05:00Z",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketAcl",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "bucketName": "acme-old-site",
+        "Host": "acme-old-site.s3.amazonaws.com",
+        "acl": "",
+        "x-amz-acl": [
+          "public-read"
+        ]
+      },
+      "responseElements": null,
+      "requestID": "11b7b89b-403c-58e7-ae33-a948c41fe144",
+      "eventID": "4da0a5e6-b02e-504c-991b-a4c88d5cbb95",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    }
+  ]
+}
