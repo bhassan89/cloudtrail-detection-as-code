@@ -1,0 +1,33 @@
+title: S3 Bucket Policy Grants Access To Everyone
+id: b85174e4-8804-4da6-9c9d-1c6810c41965
+status: test
+description: |
+  PutBucketPolicy with a statement whose principal is "*". Unless a
+  Condition narrows it (aws:SourceVpce, aws:PrincipalOrgID), the bucket is
+  readable or writable by anyone on the internet.
+author: Babajide Hassan
+date: 2026-05-02
+references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_event:
+    eventSource: s3.amazonaws.com
+    eventName: PutBucketPolicy
+  selection_principal_string:
+    requestParameters.bucketPolicy.Statement.Principal: '*'
+  selection_principal_aws:
+    requestParameters.bucketPolicy.Statement.Principal.AWS: '*'
+  filter_org:
+    requestParameters.bucketPolicy.Statement.Condition.StringEquals.aws:PrincipalOrgID|exists: true
+  condition: selection_event and 1 of selection_principal_* and not filter_org
+falsepositives:
+  - Static website buckets that are meant to be public (tag and allowlist them)
+level: high
+tags:
+  - attack.exfiltration
+  - attack.t1537
+  - attack.collection
+  - attack.t1530

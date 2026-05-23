@@ -1,0 +1,35 @@
+title: GuardDuty Detector Deleted Or Disabled
+id: e989cf56-72a5-4aeb-a501-bd34baf88159
+status: test
+description: |
+  A GuardDuty detector was deleted, disabled, or the account left its
+  GuardDuty administrator. Any of these stops findings from reaching the
+  security account.
+author: Babajide Hassan
+date: 2026-05-16
+references:
+  - https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_suspend-disable.html
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_delete:
+    eventSource: guardduty.amazonaws.com
+    eventName:
+      - DeleteDetector
+      - DisassociateFromMasterAccount
+      - DisassociateFromAdministratorAccount
+      - DeleteMembers
+  selection_disable:
+    eventSource: guardduty.amazonaws.com
+    eventName: UpdateDetector
+    requestParameters.enable: false
+  filter_failed:
+    errorCode|exists: true
+  condition: 1 of selection_* and not filter_failed
+falsepositives:
+  - Account closure runbooks
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1562.001

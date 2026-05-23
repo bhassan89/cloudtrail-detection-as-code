@@ -1,0 +1,34 @@
+title: S3 Bucket ACL Grants AllUsers Or AuthenticatedUsers
+id: ac9878a3-5df8-4927-9e78-d5a0ebbdb641
+status: test
+description: |
+  PutBucketAcl that grants the AllUsers or AuthenticatedUsers group, or uses
+  a public canned ACL. AuthenticatedUsers means any AWS account, not just
+  yours.
+author: Babajide Hassan
+date: 2026-05-03
+references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_event:
+    eventSource: s3.amazonaws.com
+    eventName: PutBucketAcl
+  selection_grantee:
+    requestParameters.AccessControlPolicy.AccessControlList.Grant.Grantee.URI|endswith:
+      - /global/AllUsers
+      - /global/AuthenticatedUsers
+  selection_canned:
+    requestParameters.x-amz-acl:
+      - public-read
+      - public-read-write
+      - authenticated-read
+  condition: selection_event and (selection_grantee or selection_canned)
+falsepositives:
+  - Legacy public download buckets
+level: high
+tags:
+  - attack.collection
+  - attack.t1530

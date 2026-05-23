@@ -1,0 +1,30 @@
+title: KMS Key Scheduled For Deletion Or Disabled
+id: bd757279-c79d-4fc8-9055-98935550ba46
+status: test
+description: |
+  A customer managed KMS key was scheduled for deletion or disabled. Once
+  deleted, everything encrypted under it is unrecoverable, which makes this
+  a cheap destructive or ransom move.
+author: Babajide Hassan
+date: 2026-05-23
+references:
+  - https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: kms.amazonaws.com
+    eventName:
+      - ScheduleKeyDeletion
+      - DisableKey
+  filter_failed:
+    errorCode|exists: true
+  condition: selection and not filter_failed
+falsepositives:
+  - Key rotation clean-up after a migration
+level: medium
+tags:
+  - attack.impact
+  - attack.t1485
+  - attack.t1486
