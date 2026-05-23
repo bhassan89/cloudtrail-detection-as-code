@@ -1,0 +1,66 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDASVCBACKUEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/svc-backup",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLELEAKED001",
+        "userName": "svc-backup"
+      },
+      "eventTime": "2026-05-12T02:20:00Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "ScheduleKeyDeletion",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "185.220.101.4",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "keyId": "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+        "pendingWindowInDays": 7
+      },
+      "responseElements": {
+        "keyId": "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+        "deletionDate": "May 19, 2026, 12:00:00 AM",
+        "keyState": "PendingDeletion",
+        "pendingWindowInDays": 7
+      },
+      "requestID": "4621f275-228e-53b4-bf58-7465c613c8bf",
+      "eventID": "054b8576-b9b6-5428-94ca-5317e9f9d2e0",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDASVCBACKUEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/svc-backup",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLELEAKED001",
+        "userName": "svc-backup"
+      },
+      "eventTime": "2026-05-12T02:19:30Z",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "DisableKey",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "185.220.101.4",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "keyId": "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab"
+      },
+      "responseElements": null,
+      "requestID": "e5f7f8fa-d8b3-58d4-820b-f6edaecf1058",
+      "eventID": "ad11319b-db3e-5481-b74f-5a711a41bb5d",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    }
+  ]
+}
