@@ -1,7 +1,7 @@
 VENV ?= .venv
 BIN := $(VENV)/bin
 
-.PHONY: setup lint test
+.PHONY: setup lint test validate scan
 
 setup:
 	python3 -m venv $(VENV)
@@ -11,5 +11,11 @@ lint:
 	$(BIN)/ruff check .
 	$(BIN)/ruff format --check .
 
-test: lint
+validate:
+	$(BIN)/ctdetect validate rules/
+
+test: lint validate
 	$(BIN)/pytest
+
+scan:
+	$(BIN)/ctdetect scan tests/fixtures --rules rules/ --fail-on none
