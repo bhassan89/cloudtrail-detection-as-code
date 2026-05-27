@@ -1,3 +1,4 @@
+import gzip
 import json
 
 import pytest
@@ -19,6 +20,12 @@ def test_findings_wrapper():
     assert [e.source for e in evs] == [GUARDDUTY]
 
 
+def test_lookup_events_output():
+    doc = {"Events": [{"EventId": "x", "CloudTrailEvent": json.dumps(CT)}, {"CloudTrailEvent": "{broken"}]}
+    evs = parse_text(json.dumps(doc), "f.json")
+    assert len(evs) == 1 and evs[0].data["eventName"] == "CreateUser"
+
+
 def test_single_record_and_unknown_skipped():
     assert len(parse_text(json.dumps(CT), "f.json")) == 1
     assert parse_text(json.dumps({"hello": "world"}), "f.json") == []
@@ -35,6 +42,12 @@ def test_jsonl_error_has_line(tmp_path):
     p.write_text(json.dumps(CT) + "\nnot json\n")
     with pytest.raises(InputError, match=r"a.jsonl:2"):
         load_file(p)
+
+
+def test_gzip(tmp_path):
+    p = tmp_path / "123456789012_CloudTrail_us-east-1_20260512T0215Z_abc.json.gz"
+    p.write_bytes(gzip.compress(json.dumps({"Records": [CT]}).encode()))
+    assert len(load_file(p)) == 1
 
 
 def test_bad_json(tmp_path):
