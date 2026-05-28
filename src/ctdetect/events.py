@@ -1,15 +1,18 @@
 """Read CloudTrail records and GuardDuty findings from files.
 
-Accepted shapes, in .json and .jsonl/.ndjson:
+Accepted shapes, in .json, .jsonl/.ndjson, and gzip of either:
 
 - CloudTrail S3 delivery: {"Records": [ ... ]}
+- `aws cloudtrail lookup-events`: {"Events": [{"CloudTrailEvent": "<json string>"}]}
 - `aws guardduty get-findings`: {"Findings": [ ... ]}
+- EventBridge events: {"detail-type": "AWS API Call via CloudTrail" | "GuardDuty Finding", "detail": {...}}
 - a bare list of any of the above, or a single record
 - JSONL where each line is any of the above
 """
 
 from __future__ import annotations
 
+import gzip
 import json
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -53,6 +56,18 @@ def _unwrap(obj: Any) -> Iterator[tuple[str, dict]]:
     if isinstance(obj.get("Findings"), list):
         yield from _unwrap(obj["Findings"])
         return
+    if isinstance(obj.get("Events"), list):
+        for e in obj["Events"]:
+            raw = e.get("CloudTrailEvent") if isinstance(e, dict) else None
+            if isinstance(raw, str):
+                try:
+                    yield from _unwrap(json.loads(raw))
+                except json.JSONDecodeError:
+                    continue
+        return
+    if "detail-type" in obj and isinstance(obj.get("detail"), dict):
+        yield from _unwrap(obj["detail"])
+        return
     kind = classify(obj)
     if kind:
         yield kind, obj
@@ -60,6 +75,8 @@ def _unwrap(obj: Any) -> Iterator[tuple[str, dict]]:
 
 def _open_text(path: Path) -> str:
     raw = path.read_bytes()
+    if raw[:2] == b"\x1f\x8b":
+        raw = gzip.decompress(raw)
     try:
         return raw.decode("utf-8")
     except UnicodeDecodeError as e:
@@ -67,7 +84,7 @@ def _open_text(path: Path) -> str:
 
 
 def _is_jsonl(path: Path) -> bool:
-    name = path.name.lower()
+    name = path.name.lower().removesuffix(".gz")
     return name.endswith(".jsonl") or name.endswith(".ndjson")
 
 
@@ -103,7 +120,9 @@ def load_paths(paths: list[Path]) -> list[Event]:
     for p in paths:
         if p.is_dir():
             files = sorted(
-                q for q in p.rglob("*") if q.is_file() and q.name.lower().endswith((".json", ".jsonl", ".ndjson"))
+                q
+                for q in p.rglob("*")
+                if q.is_file() and q.name.lower().removesuffix(".gz").endswith((".json", ".jsonl", ".ndjson"))
             )
         else:
             files = [p]
