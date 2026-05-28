@@ -5,6 +5,7 @@ Accepted shapes, in .json, .jsonl/.ndjson, and gzip of either:
 - CloudTrail S3 delivery: {"Records": [ ... ]}
 - `aws cloudtrail lookup-events`: {"Events": [{"CloudTrailEvent": "<json string>"}]}
 - `aws guardduty get-findings`: {"Findings": [ ... ]}
+- EventBridge events: {"detail-type": "AWS API Call via CloudTrail" | "GuardDuty Finding", "detail": {...}}
 - a bare list of any of the above, or a single record
 - JSONL where each line is any of the above
 """
@@ -63,6 +64,9 @@ def _unwrap(obj: Any) -> Iterator[tuple[str, dict]]:
                     yield from _unwrap(json.loads(raw))
                 except json.JSONDecodeError:
                     continue
+        return
+    if "detail-type" in obj and isinstance(obj.get("detail"), dict):
+        yield from _unwrap(obj["detail"])
         return
     kind = classify(obj)
     if kind:

@@ -26,6 +26,13 @@ def test_lookup_events_output():
     assert len(evs) == 1 and evs[0].data["eventName"] == "CreateUser"
 
 
+def test_eventbridge():
+    ct = {"detail-type": "AWS API Call via CloudTrail", "detail": CT}
+    gd = {"detail-type": "GuardDuty Finding", "detail": {k.lower(): v for k, v in GD.items()}}
+    evs = parse_text(json.dumps([ct, gd]), "f.json")
+    assert [e.source for e in evs] == [CLOUDTRAIL, GUARDDUTY]
+
+
 def test_single_record_and_unknown_skipped():
     assert len(parse_text(json.dumps(CT), "f.json")) == 1
     assert parse_text(json.dumps({"hello": "world"}), "f.json") == []
