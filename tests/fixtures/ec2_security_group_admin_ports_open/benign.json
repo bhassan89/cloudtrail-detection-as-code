@@ -1,0 +1,187 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:gha-run-8812",
+        "arn": "arn:aws:sts::123456789012:assumed-role/terraform-deployer/gha-run-8812",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/terraform-deployer",
+            "accountId": "123456789012",
+            "userName": "terraform-deployer"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-05-28T10:00:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "AuthorizeSecurityGroupIngress",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.4.17",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "groupId": "sg-0a1b2c3d4e5f60718",
+        "ipPermissions": {
+          "items": [
+            {
+              "ipProtocol": "tcp",
+              "fromPort": 443,
+              "toPort": 443,
+              "groups": {},
+              "ipRanges": {
+                "items": [
+                  {
+                    "cidrIp": "0.0.0.0/0"
+                  }
+                ]
+              },
+              "prefixListIds": {},
+              "ipv6Ranges": {}
+            }
+          ]
+        }
+      },
+      "responseElements": {
+        "_return": true
+      },
+      "requestID": "4b23c8de-1f54-52b6-a67f-2ad8c734a2e4",
+      "eventID": "b257f7a2-0092-5a41-ae5d-1cbb2668b257",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:gha-run-8812",
+        "arn": "arn:aws:sts::123456789012:assumed-role/terraform-deployer/gha-run-8812",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/terraform-deployer",
+            "accountId": "123456789012",
+            "userName": "terraform-deployer"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-05-28T10:01:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "AuthorizeSecurityGroupIngress",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.4.17",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "groupId": "sg-0a1b2c3d4e5f60718",
+        "ipPermissions": {
+          "items": [
+            {
+              "ipProtocol": "tcp",
+              "fromPort": 22,
+              "toPort": 22,
+              "groups": {},
+              "ipRanges": {
+                "items": [
+                  {
+                    "cidrIp": "10.0.0.0/16"
+                  }
+                ]
+              },
+              "prefixListIds": {},
+              "ipv6Ranges": {}
+            }
+          ]
+        }
+      },
+      "responseElements": {
+        "_return": true
+      },
+      "requestID": "5ed965e6-af90-5e06-be2c-457a0a36850b",
+      "eventID": "e510005f-2283-5ae7-af6e-752bd9c45358",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:jdoe",
+        "arn": "arn:aws:sts::123456789012:assumed-role/platform-admin/jdoe",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/platform-admin",
+            "accountId": "123456789012",
+            "userName": "platform-admin"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-05-28T21:00:00Z",
+      "eventSource": "ec2.amazonaws.com",
+      "eventName": "RevokeSecurityGroupIngress",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "groupId": "sg-0a1b2c3d4e5f60718",
+        "ipPermissions": {
+          "items": [
+            {
+              "ipProtocol": "tcp",
+              "fromPort": 22,
+              "toPort": 22,
+              "groups": {},
+              "ipRanges": {
+                "items": [
+                  {
+                    "cidrIp": "0.0.0.0/0"
+                  }
+                ]
+              },
+              "prefixListIds": {},
+              "ipv6Ranges": {}
+            }
+          ]
+        }
+      },
+      "responseElements": {
+        "_return": true
+      },
+      "requestID": "520d14a2-5078-5f40-86ea-1d679b48bf78",
+      "eventID": "1ab519de-6515-5efa-9663-6f94cfa81d51",
+      "readOnly": false,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    }
+  ]
+}

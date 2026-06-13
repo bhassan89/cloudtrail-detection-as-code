@@ -1,0 +1,67 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDASVCBACKUEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/svc-backup",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLELEAKED001",
+        "userName": "svc-backup"
+      },
+      "eventTime": "2026-06-10T01:02:03Z",
+      "eventSource": "secretsmanager.amazonaws.com",
+      "eventName": "GetSecretValue",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "185.220.101.4",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "secretId": "arn:aws:secretsmanager:us-east-1:123456789012:secret:prod/db/master-AbCdEf"
+      },
+      "responseElements": null,
+      "requestID": "34608e98-0ed6-5b78-a846-3d36c6ecd87c",
+      "eventID": "76059d46-00d6-5b19-98cb-479337b5970a",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDASVCBACKUEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/svc-backup",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLELEAKED001",
+        "userName": "svc-backup"
+      },
+      "eventTime": "2026-06-10T01:02:30Z",
+      "eventSource": "secretsmanager.amazonaws.com",
+      "eventName": "BatchGetSecretValue",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "185.220.101.4",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "filters": [
+          {
+            "key": "name",
+            "values": [
+              "prod/"
+            ]
+          }
+        ]
+      },
+      "responseElements": null,
+      "requestID": "421a8616-5db4-5889-99b7-af0597b24f9d",
+      "eventID": "89b588b6-87bf-52c5-b5d8-320d07e7aa79",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    }
+  ]
+}

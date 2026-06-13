@@ -1,0 +1,172 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSAccount",
+        "principalId": "AIDAEXAMPLEEXTERNAL1:464622532012",
+        "accountId": "464622532012"
+      },
+      "eventTime": "2026-06-05T12:00:00Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "3.233.144.1",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/DatadogIntegrationRole",
+        "roleSessionName": "s1",
+        "durationSeconds": 3600
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": "ASIAEXAMPLEASSUMED01",
+          "expiration": "Jun 5, 2026, 11:00:00 PM",
+          "sessionToken": "IQoJb3JpZ2luX2VjEXAMPLE"
+        },
+        "assumedRoleUser": {
+          "assumedRoleId": "AROAEXAMPLEROLEID02:s1",
+          "arn": "arn:aws:sts::123456789012:assumed-role/DatadogIntegrationRole/s1"
+        }
+      },
+      "requestID": "3d4b0ffc-bffd-527d-a769-618a2650e713",
+      "eventID": "09bf6a18-b239-5a8f-9c7b-aab39619f033",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "sharedEventID": "1f5750d4-315b-5420-aff1-357a6d0a9697"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSAccount",
+        "principalId": "AIDAEXAMPLEEXTERNAL1:222222222222",
+        "accountId": "222222222222"
+      },
+      "eventTime": "2026-06-05T12:05:00Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.1.0.5",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/security-audit",
+        "roleSessionName": "s1",
+        "durationSeconds": 3600
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": "ASIAEXAMPLEASSUMED01",
+          "expiration": "Jun 5, 2026, 11:00:00 PM",
+          "sessionToken": "IQoJb3JpZ2luX2VjEXAMPLE"
+        },
+        "assumedRoleUser": {
+          "assumedRoleId": "AROAEXAMPLEROLEID02:s1",
+          "arn": "arn:aws:sts::123456789012:assumed-role/security-audit/s1"
+        }
+      },
+      "requestID": "f80aaebf-9dc3-51ea-b5af-0052f06249a9",
+      "eventID": "a6c00d2d-37bc-533e-b51f-3f44589b9bea",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "sharedEventID": "61177c5b-ba7d-5982-9cd0-60d7c98aa70d"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:gha-run-8812",
+        "arn": "arn:aws:sts::123456789012:assumed-role/terraform-deployer/gha-run-8812",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/terraform-deployer",
+            "accountId": "123456789012",
+            "userName": "terraform-deployer"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-06-05T12:10:00Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.4.17",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/terraform-deployer",
+        "roleSessionName": "s1",
+        "durationSeconds": 3600
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": "ASIAEXAMPLEASSUMED01",
+          "expiration": "Jun 5, 2026, 11:00:00 PM",
+          "sessionToken": "IQoJb3JpZ2luX2VjEXAMPLE"
+        },
+        "assumedRoleUser": {
+          "assumedRoleId": "AROAEXAMPLEROLEID02:s1",
+          "arn": "arn:aws:sts::123456789012:assumed-role/terraform-deployer/s1"
+        }
+      },
+      "requestID": "0fddd95a-5feb-5139-aa86-a74270e2c607",
+      "eventID": "6601941c-d25f-5e08-9e83-75ae5edbb6d6",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "sharedEventID": "51ad1b1d-5856-5ff0-9cb1-6cbf9c35531d"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSAccount",
+        "principalId": "AIDAEXAMPLEEXTERNAL1:999988887777",
+        "accountId": "999988887777"
+      },
+      "eventTime": "2026-06-05T21:59:00Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.99",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/prod-admin",
+        "roleSessionName": "s1",
+        "durationSeconds": 3600
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": "ASIAEXAMPLEASSUMED01",
+          "expiration": "Jun 5, 2026, 11:00:00 PM",
+          "sessionToken": "IQoJb3JpZ2luX2VjEXAMPLE"
+        },
+        "assumedRoleUser": {
+          "assumedRoleId": "AROAEXAMPLEROLEID02:s1",
+          "arn": "arn:aws:sts::123456789012:assumed-role/prod-admin/s1"
+        }
+      },
+      "requestID": "86d1c88b-26de-521d-9d57-025b871fb980",
+      "eventID": "5bc50385-f265-571a-b8ea-2c0a9c2de63c",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "sharedEventID": "3dc0d5f6-890a-5b5a-ab70-7710f6c6ac0c",
+      "errorCode": "AccessDenied"
+    }
+  ]
+}

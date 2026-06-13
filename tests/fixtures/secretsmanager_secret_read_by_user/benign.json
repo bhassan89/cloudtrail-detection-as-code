@@ -1,0 +1,129 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID01:ecs-task-1f2e",
+        "arn": "arn:aws:sts::123456789012:assumed-role/api-task/ecs-task-1f2e",
+        "accountId": "123456789012",
+        "accessKeyId": "ASIAEXAMPLESESSION01",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "principalId": "AROAEXAMPLEROLEID01",
+            "arn": "arn:aws:iam::123456789012:role/api-task",
+            "accountId": "123456789012",
+            "userName": "api-task"
+          },
+          "attributes": {
+            "creationDate": "2026-05-12T09:00:00Z",
+            "mfaAuthenticated": "false"
+          }
+        }
+      },
+      "eventTime": "2026-06-10T09:00:00Z",
+      "eventSource": "secretsmanager.amazonaws.com",
+      "eventName": "GetSecretValue",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "10.0.12.40",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "secretId": "arn:aws:secretsmanager:us-east-1:123456789012:secret:prod/db/master-AbCdEf"
+      },
+      "responseElements": null,
+      "requestID": "7d5b37f3-a8dc-584b-9dd5-57b2b2b7a7bf",
+      "eventID": "93267416-ebdc-5700-8cce-f58acbfb1735",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJDOEXXXXEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/jdoe",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLEUSER00001",
+        "userName": "jdoe"
+      },
+      "eventTime": "2026-06-10T09:05:00Z",
+      "eventSource": "secretsmanager.amazonaws.com",
+      "eventName": "DescribeSecret",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "secretId": "arn:aws:secretsmanager:us-east-1:123456789012:secret:prod/db/master-AbCdEf"
+      },
+      "responseElements": null,
+      "requestID": "fb852d67-8ee7-56f9-88e2-8610c28ce575",
+      "eventID": "16ffc35b-7a5a-5f5a-9798-fa845bf6c0a7",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDASVCBACKUEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/svc-backup",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLELEAKED001",
+        "userName": "svc-backup"
+      },
+      "eventTime": "2026-06-10T01:01:00Z",
+      "eventSource": "secretsmanager.amazonaws.com",
+      "eventName": "GetSecretValue",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "185.220.101.4",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "secretId": "arn:aws:secretsmanager:us-east-1:123456789012:secret:prod/db/master-AbCdEf"
+      },
+      "responseElements": null,
+      "requestID": "3d4d49e0-17b4-589d-b0bc-8be5905bc484",
+      "eventID": "a4b8207d-7ea6-58f2-80f2-07697c4424d4",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "errorCode": "AccessDeniedException"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAJDOEXXXXEXAMPLE",
+        "arn": "arn:aws:iam::123456789012:user/jdoe",
+        "accountId": "123456789012",
+        "accessKeyId": "AKIAEXAMPLEUSER00001",
+        "userName": "jdoe"
+      },
+      "eventTime": "2026-06-10T09:06:00Z",
+      "eventSource": "secretsmanager.amazonaws.com",
+      "eventName": "GetSecretValueHistory",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.10",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "secretId": "arn:aws:secretsmanager:us-east-1:123456789012:secret:prod/db/master-AbCdEf"
+      },
+      "responseElements": null,
+      "requestID": "12c94075-3c1d-5c35-ae7c-1b22eca264f2",
+      "eventID": "645cdae4-83e1-58ad-b8eb-9762fe11f4f3",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management"
+    }
+  ]
+}

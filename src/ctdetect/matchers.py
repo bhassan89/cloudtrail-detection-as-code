@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 import re
 from collections.abc import Callable
 from typing import Any
@@ -12,7 +13,7 @@ Predicate = Callable[[dict], bool]
 
 STRING_MODIFIERS = {"contains", "startswith", "endswith", "re"}
 NUMERIC_MODIFIERS = {"gt", "gte", "lt", "lte"}
-OTHER_MODIFIERS = {"all", "exists", "fieldref"}
+OTHER_MODIFIERS = {"all", "exists", "fieldref", "cidr"}
 MODIFIERS = STRING_MODIFIERS | NUMERIC_MODIFIERS | OTHER_MODIFIERS
 
 
@@ -67,7 +68,7 @@ def _wildcard_regex(pattern: str) -> re.Pattern:
 
 def _value_test(modifiers: list[str], expected: Any) -> Callable[[Any], bool]:
     """Test for a single expected value against a single event value."""
-    kind = next((m for m in modifiers if m in STRING_MODIFIERS | NUMERIC_MODIFIERS), None)
+    kind = next((m for m in modifiers if m in STRING_MODIFIERS | NUMERIC_MODIFIERS | {"cidr"}), None)
 
     if expected is None:
         return lambda v: v is None
@@ -89,6 +90,20 @@ def _value_test(modifiers: list[str], expected: Any) -> Callable[[Any], bool]:
             return n is not None and op(n)
 
         return numeric
+
+    if kind == "cidr":
+        try:
+            net = ipaddress.ip_network(str(expected), strict=False)
+        except ValueError as e:
+            raise RuleError(f"bad cidr {expected!r}: {e}") from None
+
+        def in_net(v: Any) -> bool:
+            try:
+                return ipaddress.ip_address(str(v)) in net
+            except ValueError:
+                return False
+
+        return in_net
 
     if kind == "re":
         try:
@@ -135,7 +150,7 @@ def compile_field(spec: str, value: Any) -> Predicate:
     for m in modifiers:
         if m not in MODIFIERS:
             raise RuleError(f"unsupported modifier |{m} on {field}")
-    kinds = [m for m in modifiers if m in STRING_MODIFIERS | NUMERIC_MODIFIERS]
+    kinds = [m for m in modifiers if m in STRING_MODIFIERS | NUMERIC_MODIFIERS | {"cidr"}]
     if len(kinds) > 1:
         raise RuleError(f"{spec}: only one of {sorted(kinds)} allowed")
 

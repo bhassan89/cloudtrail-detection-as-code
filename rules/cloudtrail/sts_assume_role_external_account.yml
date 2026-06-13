@@ -1,0 +1,36 @@
+title: Role Assumed From An Account Outside The Allowlist
+id: cd0031cf-ab50-4b6a-8ece-72d4c2a6223c
+status: test
+description: |
+  sts:AssumeRole where the caller is an AWS account other than the ones we
+  expect (our org's accounts and named vendors). A wide trust policy or a
+  leaked vendor key shows up here first. Edit filter_known_accounts to fit
+  your organization.
+author: Babajide Hassan
+date: 2026-06-06
+references:
+  - https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: sts.amazonaws.com
+    eventName: AssumeRole
+    userIdentity.type: AWSAccount
+  filter_known_accounts:
+    userIdentity.accountId:
+      - '111111111111'  # org management
+      - '222222222222'  # security tooling
+      - '464622532012'  # vendor: datadog
+  filter_failed:
+    errorCode|exists: true
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - New vendor integrations not yet added to the allowlist
+level: medium
+tags:
+  - attack.initial_access
+  - attack.lateral_movement
+  - attack.t1078.004
+  - attack.t1550.001

@@ -1,0 +1,80 @@
+{
+  "Records": [
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSAccount",
+        "principalId": "AIDAEXAMPLEEXTERNAL1:999988887777",
+        "accountId": "999988887777"
+      },
+      "eventTime": "2026-06-05T22:00:00Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "203.0.113.99",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/vendor-readonly",
+        "roleSessionName": "s1",
+        "durationSeconds": 3600
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": "ASIAEXAMPLEASSUMED01",
+          "expiration": "Jun 5, 2026, 11:00:00 PM",
+          "sessionToken": "IQoJb3JpZ2luX2VjEXAMPLE"
+        },
+        "assumedRoleUser": {
+          "assumedRoleId": "AROAEXAMPLEROLEID02:s1",
+          "arn": "arn:aws:sts::123456789012:assumed-role/vendor-readonly/s1"
+        }
+      },
+      "requestID": "3080c064-d7bc-57ac-b21e-f82daca50cb3",
+      "eventID": "5d5c3bab-83cc-5af3-a902-c2262afe774b",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "sharedEventID": "ffbb489e-cb30-5a0a-8ded-5b49e6b499c9"
+    },
+    {
+      "eventVersion": "1.09",
+      "userIdentity": {
+        "type": "AWSAccount",
+        "principalId": "AIDAEXAMPLEEXTERNAL1:000011112222",
+        "accountId": "000011112222"
+      },
+      "eventTime": "2026-06-06T03:12:00Z",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIPAddress": "91.92.109.43",
+      "userAgent": "aws-cli/2.17.0 Python/3.11.9 Linux/6.1 exe/x86_64",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::123456789012:role/OrganizationAccountAccessRole",
+        "roleSessionName": "s1",
+        "durationSeconds": 3600
+      },
+      "responseElements": {
+        "credentials": {
+          "accessKeyId": "ASIAEXAMPLEASSUMED01",
+          "expiration": "Jun 5, 2026, 11:00:00 PM",
+          "sessionToken": "IQoJb3JpZ2luX2VjEXAMPLE"
+        },
+        "assumedRoleUser": {
+          "assumedRoleId": "AROAEXAMPLEROLEID02:s1",
+          "arn": "arn:aws:sts::123456789012:assumed-role/OrganizationAccountAccessRole/s1"
+        }
+      },
+      "requestID": "b44102d2-785c-559a-9a7a-492c2e8f68ae",
+      "eventID": "62392632-a1b8-5680-9b54-0c3084b34bb8",
+      "readOnly": true,
+      "eventType": "AwsApiCall",
+      "managementEvent": true,
+      "recipientAccountId": "123456789012",
+      "eventCategory": "Management",
+      "sharedEventID": "3988dfeb-527b-5121-b220-0cc324be477a"
+    }
+  ]
+}

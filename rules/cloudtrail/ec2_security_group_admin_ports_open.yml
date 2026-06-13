@@ -1,0 +1,35 @@
+title: Security Group Opens SSH Or RDP To The Internet
+id: 6084368a-c155-4455-9b43-96794c31ab7a
+status: test
+description: |
+  AuthorizeSecurityGroupIngress that allows 0.0.0.0/0 or ::/0 on port 22 or
+  3389, or on all protocols. Internet-wide scanners find these within
+  minutes.
+author: Babajide Hassan
+date: 2026-05-30
+references:
+  - https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection_event:
+    eventSource: ec2.amazonaws.com
+    eventName: AuthorizeSecurityGroupIngress
+  selection_open:
+    - requestParameters.ipPermissions.items.ipRanges.items.cidrIp: 0.0.0.0/0
+    - requestParameters.ipPermissions.items.ipv6Ranges.items.cidrIpv6: ::/0
+  selection_port:
+    - requestParameters.ipPermissions.items.fromPort:
+        - 22
+        - 3389
+    - requestParameters.ipPermissions.items.ipProtocol: '-1'
+  condition: all of selection_*
+falsepositives:
+  - Bastion hosts that are meant to be reachable (should use SSM instead)
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1562.007
+  - attack.initial_access
+  - attack.t1133
