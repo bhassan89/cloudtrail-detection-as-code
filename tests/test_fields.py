@@ -38,5 +38,10 @@ def test_leaf_list_flattened():
     assert lookup(EV, "requestParameters.x-amz-acl") == ["public-read"]
 
 
+def test_case_insensitive_fallback():
+    assert lookup(EV, "severity") == [8]
+    assert lookup(EV, "USERIDENTITY.username") == ["alice"]
+
+
 def test_escaped_dot():
     assert lookup(EV, r"requestParameters.a\.b") == ["dotted"]
