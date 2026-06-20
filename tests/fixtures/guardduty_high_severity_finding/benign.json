@@ -1,0 +1,188 @@
+[
+  {
+    "version": "0",
+    "id": "6a7e8f3b-0000-4000-8000-000000000001",
+    "detail-type": "GuardDuty Finding",
+    "source": "aws.guardduty",
+    "account": "123456789012",
+    "time": "2026-06-18T06:00:00Z",
+    "region": "us-east-1",
+    "detail": {
+      "schemaVersion": "2.0",
+      "accountId": "123456789012",
+      "region": "us-east-1",
+      "partition": "aws",
+      "id": "eb0001",
+      "type": "Recon:EC2/PortProbeUnprotectedPort",
+      "severity": 2,
+      "createdAt": "2026-06-18T06:00:00.000Z",
+      "updatedAt": "2026-06-18T06:00:00.000Z",
+      "resource": {
+        "resourceType": "Instance",
+        "instanceDetails": {
+          "instanceId": "i-0abc123def4567890"
+        }
+      },
+      "service": {
+        "archived": false,
+        "count": 14,
+        "serviceName": "guardduty"
+      },
+      "title": "Unprotected port on EC2 instance i-0abc123def4567890 is being probed."
+    }
+  },
+  {
+    "Findings": [
+      {
+        "AccountId": "123456789012",
+        "Arn": "arn:aws:guardduty:us-east-1:123456789012:detector/12abc34d567e8fa901bc2d34e56789f0/finding/b9a054ac61695a24894713ebdffa1db0",
+        "CreatedAt": "2026-06-18T07:00:00.000Z",
+        "Description": "Recon:IAMUser/MaliciousIPCaller",
+        "Id": "b9a054ac61695a24894713ebdffa1db0",
+        "Partition": "aws",
+        "Region": "us-east-1",
+        "Resource": {
+          "AccessKeyDetails": {
+            "AccessKeyId": "ASIAEXAMPLESESSION09",
+            "PrincipalId": "AROAEXAMPLEROLEID09:i-0abc",
+            "UserName": "web-instance-role",
+            "UserType": "AssumedRole"
+          },
+          "ResourceType": "AccessKey"
+        },
+        "SchemaVersion": "2.0",
+        "Service": {
+          "Action": {
+            "ActionType": "AWS_API_CALL",
+            "AwsApiCallAction": {
+              "Api": "ListBuckets",
+              "CallerType": "Remote IP",
+              "RemoteIpDetails": {
+                "IpAddressV4": "198.51.100.77",
+                "Country": {
+                  "CountryName": "Netherlands"
+                }
+              },
+              "ServiceName": "s3.amazonaws.com"
+            }
+          },
+          "Archived": false,
+          "Count": 3,
+          "DetectorId": "12abc34d567e8fa901bc2d34e56789f0",
+          "EventFirstSeen": "2026-06-18T07:00:00.000Z",
+          "EventLastSeen": "2026-06-18T07:00:00.000Z",
+          "ServiceName": "guardduty",
+          "AdditionalInfo": {
+            "Value": "{}",
+            "Type": "default",
+            "Sample": false
+          }
+        },
+        "Severity": 5,
+        "Title": "Recon:IAMUser/MaliciousIPCaller",
+        "Type": "Recon:IAMUser/MaliciousIPCaller",
+        "UpdatedAt": "2026-06-18T07:00:00.000Z"
+      },
+      {
+        "AccountId": "123456789012",
+        "Arn": "arn:aws:guardduty:us-east-1:123456789012:detector/12abc34d567e8fa901bc2d34e56789f0/finding/d2ae5bded9d858bb8bf0c9d44d7981bd",
+        "CreatedAt": "2026-06-18T07:10:00.000Z",
+        "Description": "[SAMPLE] credential exfiltration",
+        "Id": "d2ae5bded9d858bb8bf0c9d44d7981bd",
+        "Partition": "aws",
+        "Region": "us-east-1",
+        "Resource": {
+          "AccessKeyDetails": {
+            "AccessKeyId": "ASIAEXAMPLESESSION09",
+            "PrincipalId": "AROAEXAMPLEROLEID09:i-0abc",
+            "UserName": "web-instance-role",
+            "UserType": "AssumedRole"
+          },
+          "ResourceType": "AccessKey"
+        },
+        "SchemaVersion": "2.0",
+        "Service": {
+          "Action": {
+            "ActionType": "AWS_API_CALL",
+            "AwsApiCallAction": {
+              "Api": "ListBuckets",
+              "CallerType": "Remote IP",
+              "RemoteIpDetails": {
+                "IpAddressV4": "198.51.100.77",
+                "Country": {
+                  "CountryName": "Netherlands"
+                }
+              },
+              "ServiceName": "s3.amazonaws.com"
+            }
+          },
+          "Archived": false,
+          "Count": 3,
+          "DetectorId": "12abc34d567e8fa901bc2d34e56789f0",
+          "EventFirstSeen": "2026-06-18T07:10:00.000Z",
+          "EventLastSeen": "2026-06-18T07:10:00.000Z",
+          "ServiceName": "guardduty",
+          "AdditionalInfo": {
+            "Value": "{}",
+            "Type": "default",
+            "Sample": true
+          }
+        },
+        "Severity": 8,
+        "Title": "[SAMPLE] credential exfiltration",
+        "Type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+        "UpdatedAt": "2026-06-18T07:10:00.000Z"
+      },
+      {
+        "AccountId": "123456789012",
+        "Arn": "arn:aws:guardduty:us-east-1:123456789012:detector/12abc34d567e8fa901bc2d34e56789f0/finding/6e752ab824895c3fa33b813f52e46228",
+        "CreatedAt": "2026-06-18T07:20:00.000Z",
+        "Description": "Backdoor:EC2/C&CActivity.B!DNS",
+        "Id": "6e752ab824895c3fa33b813f52e46228",
+        "Partition": "aws",
+        "Region": "us-east-1",
+        "Resource": {
+          "AccessKeyDetails": {
+            "AccessKeyId": "ASIAEXAMPLESESSION09",
+            "PrincipalId": "AROAEXAMPLEROLEID09:i-0abc",
+            "UserName": "web-instance-role",
+            "UserType": "AssumedRole"
+          },
+          "ResourceType": "AccessKey"
+        },
+        "SchemaVersion": "2.0",
+        "Service": {
+          "Action": {
+            "ActionType": "AWS_API_CALL",
+            "AwsApiCallAction": {
+              "Api": "ListBuckets",
+              "CallerType": "Remote IP",
+              "RemoteIpDetails": {
+                "IpAddressV4": "198.51.100.77",
+                "Country": {
+                  "CountryName": "Netherlands"
+                }
+              },
+              "ServiceName": "s3.amazonaws.com"
+            }
+          },
+          "Archived": true,
+          "Count": 3,
+          "DetectorId": "12abc34d567e8fa901bc2d34e56789f0",
+          "EventFirstSeen": "2026-06-18T07:20:00.000Z",
+          "EventLastSeen": "2026-06-18T07:20:00.000Z",
+          "ServiceName": "guardduty",
+          "AdditionalInfo": {
+            "Value": "{}",
+            "Type": "default",
+            "Sample": false
+          }
+        },
+        "Severity": 8,
+        "Title": "Backdoor:EC2/C&CActivity.B!DNS",
+        "Type": "Backdoor:EC2/C&CActivity.B!DNS",
+        "UpdatedAt": "2026-06-18T07:20:00.000Z"
+      }
+    ]
+  }
+]
