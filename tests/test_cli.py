@@ -91,3 +91,18 @@ def test_validate_reports(tmp_path, capsys):
     assert "is not a UUID" in out
     assert "level 'urgent'" in out
     assert "lower_snake_case" in out
+
+
+def test_scan_guardduty_json(capsys):
+    path = FIX / "guardduty_credential_exfiltration" / "attack.json"
+    rc = main(["scan", str(path), "--rules", RULES, "--format", "json"])
+    data = json.loads(capsys.readouterr().out)
+    assert rc == 1
+    names = sorted({m["rule"]["name"] for m in data})
+    assert names == ["guardduty_credential_exfiltration", "guardduty_high_severity_finding"]
+    first = data[0]
+    assert first["rule"]["level"] == "critical"
+    assert first["rule"]["attack"] == ["T1552.005"]
+    assert first["log"] == "guardduty"
+    assert first["actor"] == "web-instance-role"
+    assert first["source_ip"] == "198.51.100.77"

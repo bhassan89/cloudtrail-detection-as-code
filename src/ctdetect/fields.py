@@ -14,7 +14,15 @@ MISSING = object()
 
 
 def _get_key(obj: dict, key: str) -> Any:
-    return obj.get(key, MISSING)
+    if key in obj:
+        return obj[key]
+    # GuardDuty findings use "Severity" from the API and "severity" inside
+    # EventBridge events; fall back to a case-insensitive match.
+    lower = key.lower()
+    for k, v in obj.items():
+        if isinstance(k, str) and k.lower() == lower:
+            return v
+    return MISSING
 
 
 def _split(path: str) -> list[str]:

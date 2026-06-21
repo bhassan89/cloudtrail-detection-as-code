@@ -1,0 +1,154 @@
+{
+  "Findings": [
+    {
+      "AccountId": "123456789012",
+      "Arn": "arn:aws:guardduty:us-east-1:123456789012:detector/12abc34d567e8fa901bc2d34e56789f0/finding/ac886897a3f75c4581ebdb387cbc64e1",
+      "CreatedAt": "2026-06-18T04:11:00.000Z",
+      "Description": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "Id": "ac886897a3f75c4581ebdb387cbc64e1",
+      "Partition": "aws",
+      "Region": "us-east-1",
+      "Resource": {
+        "AccessKeyDetails": {
+          "AccessKeyId": "ASIAEXAMPLESESSION09",
+          "PrincipalId": "AROAEXAMPLEROLEID09:i-0abc",
+          "UserName": "web-instance-role",
+          "UserType": "AssumedRole"
+        },
+        "ResourceType": "AccessKey"
+      },
+      "SchemaVersion": "2.0",
+      "Service": {
+        "Action": {
+          "ActionType": "AWS_API_CALL",
+          "AwsApiCallAction": {
+            "Api": "ListBuckets",
+            "CallerType": "Remote IP",
+            "RemoteIpDetails": {
+              "IpAddressV4": "198.51.100.77",
+              "Country": {
+                "CountryName": "Netherlands"
+              }
+            },
+            "ServiceName": "s3.amazonaws.com"
+          }
+        },
+        "Archived": false,
+        "Count": 3,
+        "DetectorId": "12abc34d567e8fa901bc2d34e56789f0",
+        "EventFirstSeen": "2026-06-18T04:11:00.000Z",
+        "EventLastSeen": "2026-06-18T04:11:00.000Z",
+        "ServiceName": "guardduty",
+        "AdditionalInfo": {
+          "Value": "{}",
+          "Type": "default",
+          "Sample": false
+        }
+      },
+      "Severity": 8,
+      "Title": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "Type": "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS",
+      "UpdatedAt": "2026-06-18T04:11:00.000Z"
+    },
+    {
+      "AccountId": "123456789012",
+      "Arn": "arn:aws:guardduty:us-east-1:123456789012:detector/12abc34d567e8fa901bc2d34e56789f0/finding/6a433eb30215529ea791abe37a42db22",
+      "CreatedAt": "2026-06-18T05:00:00.000Z",
+      "Description": "CryptoCurrency:EC2/BitcoinTool.B!DNS",
+      "Id": "6a433eb30215529ea791abe37a42db22",
+      "Partition": "aws",
+      "Region": "us-east-1",
+      "Resource": {
+        "AccessKeyDetails": {
+          "AccessKeyId": "ASIAEXAMPLESESSION09",
+          "PrincipalId": "AROAEXAMPLEROLEID09:i-0abc",
+          "UserName": "web-instance-role",
+          "UserType": "AssumedRole"
+        },
+        "ResourceType": "AccessKey"
+      },
+      "SchemaVersion": "2.0",
+      "Service": {
+        "Action": {
+          "ActionType": "AWS_API_CALL",
+          "AwsApiCallAction": {
+            "Api": "ListBuckets",
+            "CallerType": "Remote IP",
+            "RemoteIpDetails": {
+              "IpAddressV4": "198.51.100.77",
+              "Country": {
+                "CountryName": "Netherlands"
+              }
+            },
+            "ServiceName": "s3.amazonaws.com"
+          }
+        },
+        "Archived": false,
+        "Count": 3,
+        "DetectorId": "12abc34d567e8fa901bc2d34e56789f0",
+        "EventFirstSeen": "2026-06-18T05:00:00.000Z",
+        "EventLastSeen": "2026-06-18T05:00:00.000Z",
+        "ServiceName": "guardduty",
+        "AdditionalInfo": {
+          "Value": "{}",
+          "Type": "default",
+          "Sample": false
+        }
+      },
+      "Severity": 8.0,
+      "Title": "CryptoCurrency:EC2/BitcoinTool.B!DNS",
+      "Type": "CryptoCurrency:EC2/BitcoinTool.B!DNS",
+      "UpdatedAt": "2026-06-18T05:00:00.000Z"
+    },
+    {
+      "AccountId": "123456789012",
+      "Arn": "arn:aws:guardduty:us-east-1:123456789012:detector/12abc34d567e8fa901bc2d34e56789f0/finding/6fa0447b5b9a5fea8d7ded0fa45ae1f6",
+      "CreatedAt": "2026-06-18T05:30:00.000Z",
+      "Description": "Impact:S3/MaliciousIPCaller",
+      "Id": "6fa0447b5b9a5fea8d7ded0fa45ae1f6",
+      "Partition": "aws",
+      "Region": "us-east-1",
+      "Resource": {
+        "AccessKeyDetails": {
+          "AccessKeyId": "ASIAEXAMPLESESSION09",
+          "PrincipalId": "AROAEXAMPLEROLEID09:i-0abc",
+          "UserName": "web-instance-role",
+          "UserType": "AssumedRole"
+        },
+        "ResourceType": "AccessKey"
+      },
+      "SchemaVersion": "2.0",
+      "Service": {
+        "Action": {
+          "ActionType": "AWS_API_CALL",
+          "AwsApiCallAction": {
+            "Api": "ListBuckets",
+            "CallerType": "Remote IP",
+            "RemoteIpDetails": {
+              "IpAddressV4": "198.51.100.77",
+              "Country": {
+                "CountryName": "Netherlands"
+              }
+            },
+            "ServiceName": "s3.amazonaws.com"
+          }
+        },
+        "Archived": false,
+        "Count": 3,
+        "DetectorId": "12abc34d567e8fa901bc2d34e56789f0",
+        "EventFirstSeen": "2026-06-18T05:30:00.000Z",
+        "EventLastSeen": "2026-06-18T05:30:00.000Z",
+        "ServiceName": "guardduty",
+        "AdditionalInfo": {
+          "Value": "{}",
+          "Type": "default",
+          "Sample": false
+        }
+      },
+      "Severity": 9.5,
+      "Title": "Impact:S3/MaliciousIPCaller",
+      "Type": "Impact:S3/MaliciousIPCaller",
+      "UpdatedAt": "2026-06-18T05:30:00.000Z"
+    }
+  ]
+}
