@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cloudtrail-detection-as-code"
-version = "0.1.0"
+version = "0.2.0"
 description = "Sigma detection rules for AWS CloudTrail and GuardDuty, tested against synthetic attack logs"
 readme = "README.md"
 license = "MIT"
