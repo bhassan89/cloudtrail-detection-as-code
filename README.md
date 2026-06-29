@@ -95,6 +95,32 @@ Flags:
 Exit code is 0 when clean, 1 when matches meet `--fail-on` (or `validate`
 found problems), 2 on bad input or a rule that does not compile.
 
+## Example
+
+    $ ctdetect scan tests/fixtures/*/attack.json* --min-level high
+    LEVEL     RULE                               TIME                      ACCOUNT       ACTOR                                      EVENT
+    CRITICAL  guardduty_credential_exfiltration  2026-06-18T04:11:00.000Z  123456789012  web-instance-role                          UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS
+    HIGH      root_console_login                 2026-04-20T23:41:10Z      123456789012  arn:aws:iam::123456789012:root             ConsoleLogin
+    HIGH      iam_admin_policy_attached          2026-05-03T21:14:00Z      123456789012  arn:aws:iam::123456789012:user/svc-backup  AttachUserPolicy
+    HIGH      s3_bucket_policy_public            2026-05-06T22:40:00Z      123456789012  arn:aws:iam::123456789012:user/svc-backup  PutBucketPolicy
+    HIGH      cloudtrail_logging_tampered        2026-05-12T02:14:09Z      123456789012  arn:aws:iam::123456789012:user/svc-backup  StopLogging
+    ...
+    37 events, 15 rules, 28 matches
+
+(SOURCE column trimmed.) JSON output is a list of matches:
+
+    {
+      "rule": {"id": "bd757279-...", "name": "kms_key_deletion_scheduled",
+               "title": "KMS Key Scheduled For Deletion Or Disabled",
+               "level": "medium", "attack": ["T1485", "T1486"]},
+      "origin": "tests/fixtures/kms_key_deletion_scheduled/attack.json#1",
+      "log": "cloudtrail",
+      "time": "2026-05-12T02:19:30Z", "account": "123456789012", "region": "us-east-1",
+      "actor": "arn:aws:iam::123456789012:user/svc-backup",
+      "event": "DisableKey", "source_ip": "185.220.101.4",
+      "event_id": "ad11319b-..."
+    }
+
 ## Writing a rule
 
 1. Copy an existing rule in `rules/cloudtrail/` or `rules/guardduty/`. The
